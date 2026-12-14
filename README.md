@@ -5,8 +5,8 @@ A financial and operations analytics case study reflecting the RizkTaKerZ street
 ## Resume-aligned outcomes
 - 391 synthetic order records totaling $27,300 in gross revenue.
 - 1.8% conversion rate represented by 391 orders from 21,722 illustrative website sessions (rounded to one decimal percentage point).
-- SKU-level pricing and cost accounting, including vendor, production/unit cost assumptions, COGS, gross profit, and gross margin.
-- Inventory demand and stock coverage analysis plus vendor payable aging.
+- SKU-level pricing and cost accounting, with vendor cost, production cost, unit overhead, COGS, gross profit, and gross margin.
+- Inventory demand velocity, stock coverage, reorder flags, suggested replenishment quantities, and vendor payable aging.
 
 ## Run locally
 ```bash
@@ -18,7 +18,7 @@ The workbook is generated at `outputs/rizktakerz_financial_operations.xlsx`.
 
 ## Project files
 - `data/orders.csv`: 391 order records.
-- `data/inventory.csv`: SKU-level inventory, cost, and reorder assumptions.
+- `data/inventory.csv`: SKU-level inventory, vendor/production/overhead cost components, and reorder assumptions.
 - `data/vendor_aging.csv`: illustrative vendor payable aging.
 - `src/analysis.py`: revenue, COGS, gross profit, margin, conversion, inventory, and workbook logic.
 
