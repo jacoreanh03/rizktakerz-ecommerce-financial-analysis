@@ -18,6 +18,9 @@ def analyze(data_dir=DATA):
     if orders["order_id"].nunique() != 391:
         raise ValueError("Order IDs must be unique")
     orders["gross_revenue"] = orders["quantity"] * orders["unit_price"]
+    inventory["calculated_unit_cost"] = inventory[["vendor_cost", "production_cost", "unit_overhead"]].sum(axis=1)
+    if not (inventory["calculated_unit_cost"].round(2) == inventory["unit_cost"].round(2)).all():
+        raise ValueError("Unit cost must equal vendor cost + production cost + unit overhead")
     costs = inventory[["sku", "unit_cost", "vendor"]]
     orders = orders.merge(costs, on=["sku", "vendor"], how="left", validate="many_to_one")
     if orders["unit_cost"].isna().any():
@@ -30,6 +33,9 @@ def analyze(data_dir=DATA):
     sku["gross_margin_pct"] = sku["gross_profit"] / sku["revenue"]
     stock = inventory.merge(sku[["sku", "units_sold", "revenue", "gross_profit"]], on="sku", how="left")
     stock["stock_cover_ratio"] = stock["units_on_hand"] / stock["units_sold"].clip(lower=1)
+    stock["demand_velocity_units_per_period"] = stock["units_sold"]
+    stock["reorder_flag"] = stock["units_on_hand"] <= stock["reorder_point"]
+    stock["suggested_reorder_qty"] = (2 * stock["reorder_point"] - stock["units_on_hand"]).clip(lower=0)
     revenue = round(float(orders["gross_revenue"].sum()), 2)
     sessions = 21722
     summary = {
