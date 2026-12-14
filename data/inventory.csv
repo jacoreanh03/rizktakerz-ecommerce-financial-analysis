@@ -1,9 +1,9 @@
-sku,product_name,vendor,units_on_hand,units_sold_period,unit_cost,reorder_point
-RT-TEE,Graphic Tee,Apparel Co,120,100,9.00,30
-RT-HOOD,Logo Hoodie,Premium Garments,45,65,29.00,11
-RT-SHORT,Mesh Shorts,Apparel Co,70,55,15.00,17
-RT-SET,Two-Piece Set,Urban Manufacturing,30,41,43.00,10
-RT-CAP,Logo Cap,Headwear Supply,55,45,10.00,13
-RT-JKT,Varsity Jacket,Premium Garments,18,76,87.00,10
-RT-SOCK,Crew Socks,Headwear Supply,150,36,4.50,37
-RT-BAG,Crossbody Bag,Urban Manufacturing,40,31,18.00,10
+sku,product_name,vendor,units_on_hand,units_sold_period,vendor_cost,production_cost,unit_overhead,unit_cost,reorder_point
+RT-TEE,Graphic Tee,Apparel Co,120,100,4.50,3.50,1.00,9.00,30
+RT-HOOD,Logo Hoodie,Premium Garments,8,65,14.00,12.00,3.00,29.00,11
+RT-SHORT,Mesh Shorts,Apparel Co,70,55,7.00,6.00,2.00,15.00,17
+RT-SET,Two-Piece Set,Urban Manufacturing,9,41,20.00,19.00,4.00,43.00,10
+RT-CAP,Logo Cap,Headwear Supply,55,45,4.00,5.00,1.00,10.00,13
+RT-JKT,Varsity Jacket,Premium Garments,8,76,38.00,42.00,7.00,87.00,10
+RT-SOCK,Crew Socks,Headwear Supply,150,36,2.00,2.00,0.50,4.50,37
+RT-BAG,Crossbody Bag,Urban Manufacturing,40,31,8.00,8.00,2.00,18.00,10
